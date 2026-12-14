@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jenisten Xavier | DevOps Engineer · Speaker · Musician</title>
+  <meta name="description" content="Jenisten Xavier — DevOps professional specialising in CI/CD, automation and infrastructure-as-code on Google Cloud. Organiser at GDG Cloud Chennai, conference speaker and musician.">
+  <meta property="og:title" content="Jenisten Xavier | DevOps Engineer · Speaker · Musician">
+  <meta property="og:description" content="CI/CD, automation and IaC on Google Cloud. Talks, community and music.">
+  <meta property="og:image" content="https://ugc.production.linktr.ee/5c7cb189-3657-47dd-8384-d7221594684b_IMG-2917.jpeg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0f17'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='%2334d399' font-family='monospace' font-weight='700'>JX</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-2: #111827;
+      --card: rgba(17, 24, 39, 0.72);
+      --line: rgba(148, 163, 184, 0.16);
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --green: #34d399;
+      --blue: #60a5fa;
+      --amber: #fbbf24;
+      --pink: #f472b6;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    #graph {
+      position: fixed; inset: 0; z-index: -1;
+      width: 100%; height: 100%;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ::selection { background: var(--green); color: var(--bg); }
+
+    /* ---------- nav ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px clamp(20px, 5vw, 64px);
+      background: rgba(11, 15, 23, 0.7);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono); font-size: 0.85rem;
+    }
+    nav .brand { color: var(--green); font-weight: 600; }
+    nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+    nav ul a { color: var(--muted); }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+    @media (max-width: 640px) { nav ul { display: none; } }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+    section { padding: 90px 0 30px; }
+    .label {
+      font-family: var(--mono); font-size: 0.8rem; color: var(--green);
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 28px; }
+
+    /* ---------- hero ---------- */
+    .hero {
+      min-height: calc(100vh - 60px);
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center;
+      padding-top: 40px;
+    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; text-align: center; } }
+    .hero h1 {
+      font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.05; margin: 8px 0 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--green), var(--blue), var(--pink));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .typed {
+      font-family: var(--mono); color: var(--muted); font-size: 1.05rem; min-height: 1.7em;
+    }
+    .typed .cursor { display: inline-block; width: 9px; background: var(--green); animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .pipeline {
+      display: flex; align-items: center; gap: 6px; margin: 28px 0;
+      font-family: var(--mono); font-size: 0.8rem; flex-wrap: wrap;
+    }
+    @media (max-width: 860px) { .pipeline { justify-content: center; } }
+    .stage {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+      color: var(--muted); background: var(--bg-2); transition: all .4s;
+    }
+    .stage.running { color: var(--amber); border-color: var(--amber); }
+    .stage.done { color: var(--green); border-color: var(--green); }
+    .arrow { color: var(--line); }
+
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .cta { justify-content: center; } }
+    .btn {
+      font-family: var(--mono); font-size: 0.9rem; padding: 11px 20px; border-radius: 10px;
+      border: 1px solid var(--green); color: var(--bg); background: var(--green); font-weight: 600;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn.ghost { background: transparent; color: var(--green); }
+    .btn:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(52, 211, 153, .25); }
+
+    .avatar-wrap { position: relative; justify-self: center; width: min(320px, 70vw); aspect-ratio: 1; }
+    .avatar-wrap::before {
+      content: ""; position: absolute; inset: -10px; border-radius: 50%;
+      background: conic-gradient(var(--green), var(--blue), var(--pink), var(--amber), var(--green));
+      animation: spin 8s linear infinite; filter: blur(2px);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .avatar-wrap img {
+      position: relative; width: 100%; height: 100%; object-fit: cover;
+      border-radius: 50%; border: 6px solid var(--bg);
+    }
+    .eq {
+      position: absolute; bottom: -6px; right: 6px; display: flex; gap: 3px; align-items: flex-end;
+      height: 34px; padding: 6px 9px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line);
+    }
+    .eq i { width: 4px; background: var(--pink); border-radius: 2px; animation: eq 1s ease-in-out infinite; }
+    .eq i:nth-child(2) { animation-delay: .2s; background: var(--amber); }
+    .eq i:nth-child(3) { animation-delay: .4s; background: var(--green); }
+    .eq i:nth-child(4) { animation-delay: .1s; background: var(--blue); }
+    .eq i:nth-child(5) { animation-delay: .3s; }
+    @keyframes eq { 0%,100% { height: 4px; } 50% { height: 20px; } }
+
+    /* ---------- about ---------- */
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; }
+    @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 26px; backdrop-filter: blur(6px);
+    }
+    .about-grid p { margin: 0 0 14px; color: #cbd5e1; }
+    .yaml { font-family: var(--mono); font-size: 0.88rem; line-height: 1.9; }
+    .yaml .k { color: var(--blue); }
+    .yaml .s { color: var(--amber); }
+    .yaml .c { color: #64748b; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .chip {
+      font-family: var(--mono); font-size: 0.78rem; padding: 5px 11px; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--muted);
+    }
+
+    /* ---------- talks ---------- */
+    .talks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .talk {
+      display: flex; flex-direction: column; overflow: hidden; padding: 0;
+      transition: transform .25s, border-color .25s;
+    }
+    .talk:hover { transform: translateY(-4px); border-color: rgba(52, 211, 153, .5); }
+    .thumb {
+      position: relative; aspect-ratio: 16/9; background: #0f172a center/cover no-repeat;
+      display: grid; place-items: center;
+    }
+    .thumb.placeholder {
+      background: radial-gradient(circle at 30% 30%, rgba(96,165,250,.35), transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(52,211,153,.3), transparent 60%), #0f172a;
+      font-family: var(--mono); color: var(--muted); font-size: .85rem;
+    }
+    .play {
+      width: 62px; height: 62px; border-radius: 50%; background: rgba(11,15,23,.75);
+      display: grid; place-items: center; border: 2px solid #fff; transition: transform .2s;
+    }
+    .talk:hover .play { transform: scale(1.1); }
+    .play::after {
+      content: ""; margin-left: 5px; border-style: solid; border-width: 11px 0 11px 18px;
+      border-color: transparent transparent transparent #fff;
+    }
+    .talk-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .event { font-family: var(--mono); font-size: .75rem; color: var(--green); margin-bottom: 6px; }
+    .talk h3 { margin: 0 0 14px; font-size: 1.15rem; line-height: 1.35; }
+    .meta {
+      display: flex; flex-direction: column; gap: 2px; margin: -4px 0 14px;
+      font-size: .85rem; color: var(--muted);
+    }
+    .repos { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; font-family: var(--mono); font-size: .78rem; }
+    .repos a { color: var(--amber); }
+    .talk-links { margin-top: auto; display: flex; gap: 16px; font-family: var(--mono); font-size: .82rem; }
+
+    /* ---------- terminal ---------- */
+    .terminal {
+      font-family: var(--mono); font-size: .9rem; padding: 0; overflow: hidden;
+    }
+    .term-bar {
+      display: flex; gap: 7px; padding: 12px 16px; background: rgba(15,23,42,.9);
+      border-bottom: 1px solid var(--line); align-items: center;
+    }
+    .term-bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+    .term-bar i:nth-child(1) { background: #f87171; }
+    .term-bar i:nth-child(2) { background: var(--amber); }
+    .term-bar i:nth-child(3) { background: var(--green); }
+    .term-bar span { margin-left: 10px; color: var(--muted); font-size: .78rem; }
+    #term-out { padding: 18px 20px 4px; max-height: 340px; overflow-y: auto; white-space: pre-wrap; }
+    #term-out .p { color: var(--green); }
+    #term-out .err { color: #f87171; }
+    .term-in { display: flex; gap: 8px; padding: 4px 20px 18px; }
+    .term-in label { color: var(--green); }
+    .term-in input {
+      flex: 1; background: transparent; border: 0; outline: 0; color: var(--text);
+      font: inherit; caret-color: var(--green);
+    }
+
+    /* ---------- connect ---------- */
+    .socials { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+    .social {
+      display: flex; align-items: center; gap: 12px; padding: 16px 18px; color: var(--text);
+      transition: transform .2s, border-color .2s;
+    }
+    .social:hover { text-decoration: none; transform: translateY(-3px); border-color: var(--green); }
+    .social svg { width: 22px; height: 22px; fill: currentColor; flex-shrink: 0; }
+
+    footer {
+      text-align: center; padding: 60px 20px 40px; color: #64748b;
+      font-family: var(--mono); font-size: .78rem;
+    }
+
+    /* ---------- reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="graph" aria-hidden="true"></canvas>
+
+  <nav>
+    <a class="brand" href="#top">~/jenisten</a>
+    <ul>
+      <li><a href="#about">about</a></li>
+      <li><a href="#talks">talks</a></li>
+      <li><a href="#terminal">terminal</a></li>
+      <li><a href="#connect">connect</a></li>
+    </ul>
+  </nav>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div>
+        <div class="label">$ whoami</div>
+        <h1>Hi, I'm <span>Jenisten Xavier</span></h1>
+        <div class="typed" aria-live="polite"><span id="typed"></span><span class="cursor">&nbsp;</span></div>
+
+        <div class="pipeline" aria-label="Pipeline status">
+          <span class="stage" data-stage>checkout</span><span class="arrow">→</span>
+          <span class="stage" data-stage>build</span><span class="arrow">→</span>
+          <span class="stage" data-stage>test</span><span class="arrow">→</span>
+          <span class="stage" data-stage>deploy</span><span class="arrow">→</span>
+          <span class="stage" data-stage>🎵 jam</span>
+        </div>
+
+        <div class="cta">
+          <a class="btn" href="#talks">Watch my talks</a>
+          <a class="btn ghost" href="#connect">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="avatar-wrap">
+        <img src="https://ugc.production.linktr.ee/5c7cb189-3657-47dd-8384-d7221594684b_IMG-2917.jpeg"
+             alt="Portrait of Jenisten Xavier" width="320" height="320">
+        <div class="eq" title="Also a musician"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="reveal">
+      <div class="label">// about</div>
+      <h2>Shipping pipelines by day, making music by night</h2>
+      <div class="about-grid">
+        <div class="card">
+          <p>I'm a DevOps professional specialising in CI/CD solutions, automation, and infrastructure-as-code, with a strong focus on Google Cloud Platform. I have a proven track record of implementing streamlined deployment strategies that enhance efficiency and scalability.</p>
+          <p>Outside of my technical role, I'm an active organiser for the <strong>GDG Cloud Chennai</strong> community, where I engage with fellow tech enthusiasts to foster collaboration and knowledge-sharing.</p>
+          <p>I'm also a musician and a problem solver. I bring creativity to both technology and the arts, always seeking innovative solutions, and I'm passionate about growth, learning, and contributing to the wider tech community.</p>
+        </div>
+        <div class="card yaml" aria-label="Profile summary">
+<span class="c"># profile.yaml</span><br>
+<span class="k">name</span>: <span class="s">Jenisten Xavier</span><br>
+<span class="k">role</span>: <span class="s">DevOps Engineer</span><br>
+<span class="k">company</span>: <span class="s">Full Creative</span><br>
+<span class="k">based_in</span>: <span class="s">Chennai, India</span><br>
+<span class="k">cloud</span>: <span class="s">GCP</span><br>
+<span class="k">community</span>: <span class="s">GDG Cloud Chennai</span><br>
+<span class="k">side_quest</span>: <span class="s">music 🎶</span>
+          <div class="chips">
+            <span class="chip">CI/CD</span>
+            <span class="chip">Infrastructure as Code</span>
+            <span class="chip">Automation</span>
+            <span class="chip">Google Cloud</span>
+            <span class="chip">Workload Identity Federation</span>
+            <span class="chip">Kubernetes</span>
+            <span class="chip">Serverless</span>
+            <span class="chip">DevSecOps</span>
+            <span class="chip">Platform Engineering</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TALKS ================= -->
+    <section id="talks" class="reveal">
+      <div class="label">// talks &amp; sessions</div>
+      <h2>On stage</h2>
+      <div class="talks">
+
+        <article class="card talk">
+          <a class="thumb" href="https://www.youtube.com/watch?v=b7a9yEqCFGk" target="_blank" rel="noopener"
+             style="background-image:url('https://img.youtube.com/vi/b7a9yEqCFGk/hqdefault.jpg')"
+             aria-label="Watch: Workload Identity Federation in Action on YouTube"><span class="play"></span></a>
+          <div class="talk-body">
+            <div class="event">SREday Chennai 2025 · Q4</div>
+            <h3>Unlocking Effortless Cloud Deployments: Workload Identity Federation in Action</h3>
+            <div class="meta">
+              <span>📅 Oct 11, 2025</span>
+              <span>📍 HCLTech, Chennai</span>
+            </div>
+            <div class="repos">
+              <a href="https://github.com/jenistenxavier/SRE-Day-Demo" target="_blank" rel="noopener">⌥ SRE-Day-Demo</a>
+            </div>
+            <div class="talk-links">
+              <a href="https://www.youtube.com/watch?v=b7a9yEqCFGk" target="_blank" rel="noopener">▶ video</a>
+              <a href="https://sreday.com/2025-chennai-q4/Jenisten_Xavier_FULL_Creative_Unlocking_Effortless_Cloud_Deployments_Workload_Identity_Federation_in#speakers-section" target="_blank" rel="noopener">↗ event</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card talk">
+          <a class="thumb" href="https://www.youtube.com/watch?v=fV1UZfjJx_E" target="_blank" rel="noopener"
+             style="background-image:url('https://img.youtube.com/vi/fV1UZfjJx_E/hqdefault.jpg')"
+             aria-label="Watch: Secure by Default on YouTube"><span class="play"></span></a>
+          <div class="talk-body">
+            <div class="event">Open Source Summit India 2026</div>
+            <h3>Secure by Default: Building an AI-Augmented, OSS-Powered Reusable CI/CD Pipeline</h3>
+            <div class="meta">
+              <span>📅 Jun 16–17, 2026</span>
+              <span>📍 Jio World Convention Centre, Mumbai</span>
+            </div>
+            <div class="repos">
+              <a href="https://github.com/jenistenxavier/Open-Source-Summit-India-Demo" target="_blank" rel="noopener">⌥ Open-Source-Summit-India-Demo</a>
+              <a href="https://github.com/jenistenxavier/DevOps-Agent" target="_blank" rel="noopener">⌥ DevOps-Agent</a>
+              <a href="https://github.com/jenistenxavier/inventory-service-demo" target="_blank" rel="noopener">⌥ inventory-service-demo</a>
+            </div>
+            <div class="talk-links">
+              <a href="https://www.youtube.com/watch?v=fV1UZfjJx_E" target="_blank" rel="noopener">▶ video</a>
+              <a href="https://ossindia2026.sched.com/speaker/jenisten.it" target="_blank" rel="noopener">↗ event</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card talk">
+          <div class="thumb placeholder">kubectl vs. gcloud run deploy</div>
+          <div class="talk-body">
+            <div class="event">CNCF Community Group</div>
+            <h3>Serverless or Kubernetes? A Platform Engineer's Decision Framework</h3>
+            <div class="meta">
+              <span>📅 Jul 25, 2026 · 9:30 AM – 12:30 PM IST</span>
+              <span>📍 iLink Digital, Perungudi, Chennai</span>
+            </div>
+            <div class="talk-links">
+              <a href="https://ocgroups.dev/cncf/group/96ne96f/event/kdh466v" target="_blank" rel="noopener">↗ event</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card talk">
+          <div class="thumb placeholder">(node) ──▶ (edge) ──▶ (node)</div>
+          <div class="talk-body">
+            <div class="event">GDG Cloud Chennai · Google Cloud Horizon</div>
+            <h3>Graph Engineering</h3>
+            <div class="meta">
+              <span>📅 Aug 29, 2026 · 9:30 AM – 1:30 PM IST</span>
+              <span>📍 Ideas2IT Technology Services, Guindy, Chennai</span>
+            </div>
+            <div class="talk-links">
+              <a href="https://gdg.community.dev/events/details/google-gdg-cloud-chennai-presents-google-cloud-horizon/" target="_blank" rel="noopener">↗ event</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= TERMINAL ================= -->
+    <section id="terminal" class="reveal">
+      <div class="label">// interactive</div>
+      <h2>Try the shell</h2>
+      <div class="card terminal">
+        <div class="term-bar"><i></i><i></i><i></i><span>jenisten@cloud-shell: ~</span></div>
+        <div id="term-out" role="log" aria-live="polite"></div>
+        <form class="term-in" id="term-form" autocomplete="off">
+          <label for="term-input">$</label>
+          <input id="term-input" type="text" spellcheck="false" placeholder="type 'help' and press enter" aria-label="Terminal command">
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= CONNECT ================= -->
+    <section id="connect" class="reveal">
+      <div class="label">// connect</div>
+      <h2>Let's talk cloud, pipelines, or music</h2>
+      <div class="socials">
+        <a class="card social" href="#connect" id="email-link">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg>
+          Email
+        </a>
+        <a class="card social" href="https://www.linkedin.com/in/jenisten/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="card social" href="https://github.com/jenistenxavier" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          GitHub
+        </a>
+        <a class="card social" href="https://x.com/axjenisten" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.49l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg>
+          X / Twitter
+        </a>
+        <a class="card social" href="https://www.instagram.com/jenisten_ax/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
+          Instagram
+        </a>
+        <a class="card social" href="https://www.facebook.com/jenistenxavier" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>
+          Facebook
+        </a>
+        <a class="card social" href="https://linktr.ee/jenisten" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M13.51 5.85l4.04-4.15 2.35 2.4-4.24 4.04h5.96v3.33h-5.99l4.27 4.15-2.35 2.36-5.79-5.82-5.79 5.82-2.35-2.35 4.26-4.15H1.93V8.14h5.96L3.65 4.1 6 1.7l4.04 4.15V0h3.47v5.85zm-3.47 10.67h3.47V24h-3.47v-7.48z"/></svg>
+          Linktree
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>deployed via <span style="color:var(--green)">git push</span> → GitHub Pages · status: <span style="color:var(--green)">● healthy</span></div>
+    <div>© <span id="year"></span> Jenisten Xavier</div>
+  </footer>
+
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ---------- email: assembled at runtime so scrapers don't find it in the HTML ---------- */
+    const EMAIL = ['ydob-on-rm', 'moc.spuorgelgoog']
+      .map(part => part.split('').reverse().join(''))
+      .join(String.fromCharCode(64));
+    document.getElementById('email-link').href = 'mailto:' + EMAIL;
+
+    /* ---------- typed roles ---------- */
+    (() => {
+      const roles = [
+        'DevOps Engineer @ Full Creative',
+        'CI/CD · Automation · Infrastructure-as-Code',
+        'Google Cloud enthusiast ☁️',
+        'Organiser, GDG Cloud Chennai',
+        'Conference speaker 🎤',
+        'Musician & problem solver 🎵'
+      ];
+      const el = document.getElementById('typed');
+      if (reduceMotion) { el.textContent = roles[0]; return; }
+      let r = 0, i = 0, deleting = false;
+      (function tick() {
+        const word = roles[r];
+        el.textContent = word.slice(0, i);
+        if (!deleting && i < word.length) { i++; setTimeout(tick, 55); }
+        else if (!deleting) { deleting = true; setTimeout(tick, 1600); }
+        else if (i > 0) { i--; setTimeout(tick, 25); }
+        else { deleting = false; r = (r + 1) % roles.length; setTimeout(tick, 300); }
+      })();
+    })();
+
+    /* ---------- pipeline animation ---------- */
+    (() => {
+      const stages = [...document.querySelectorAll('[data-stage]')];
+      if (reduceMotion) { stages.forEach(s => s.classList.add('done')); return; }
+      let idx = 0;
+      function step() {
+        if (idx === 0) stages.forEach(s => s.classList.remove('done', 'running'));
+        if (idx > 0) { stages[idx - 1].classList.remove('running'); stages[idx - 1].classList.add('done'); }
+        if (idx < stages.length) { stages[idx].classList.add('running'); idx++; setTimeout(step, 900); }
+        else { idx = 0; setTimeout(step, 3500); }
+      }
+      step();
+    })();
+
+    /* ---------- background node graph ---------- */
+    (() => {
+      const c = document.getElementById('graph');
+      const ctx = c.getContext('2d');
+      let w, h, nodes = [];
+      const colors = ['52,211,153', '96,165,250', '244,114,182'];
+      function resize() {
+        w = c.width = innerWidth; h = c.height = innerHeight;
+        const n = Math.min(70, Math.floor(w * h / 22000));
+        nodes = Array.from({ length: n }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3,
+          col: colors[Math.floor(Math.random() * colors.length)]
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (let a = 0; a < nodes.length; a++) {
+          const p = nodes[a];
+          if (!reduceMotion) {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+          }
+          for (let b = a + 1; b < nodes.length; b++) {
+            const q = nodes[b], d = Math.hypot(p.x - q.x, p.y - q.y);
+            if (d < 140) {
+              ctx.strokeStyle = `rgba(${p.col},${(1 - d / 140) * .18})`;
+              ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+            }
+          }
+          ctx.fillStyle = `rgba(${p.col},.55)`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); ctx.fill();
+        }
+        if (!reduceMotion) requestAnimationFrame(draw);
+      }
+      addEventListener('resize', () => { resize(); if (reduceMotion) draw(); });
+      resize(); draw();
+    })();
+
+    /* ---------- scroll reveal ---------- */
+    (() => {
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    })();
+
+    /* ---------- interactive terminal ---------- */
+    (() => {
+      const out = document.getElementById('term-out');
+      const form = document.getElementById('term-form');
+      const input = document.getElementById('term-input');
+      const history = []; let hIdx = 0;
+
+      const links = {
+        linkedin: 'https://www.linkedin.com/in/jenisten/',
+        github: 'https://github.com/jenistenxavier',
+        x: 'https://x.com/axjenisten',
+        instagram: 'https://www.instagram.com/jenisten_ax/',
+        facebook: 'https://www.facebook.com/jenistenxavier',
+        linktree: 'https://linktr.ee/jenisten',
+        email: 'mailto:' + EMAIL
+      };
+
+      const commands = {
+        help: () => [
+          'available commands:',
+          '  whoami        short bio',
+          '  skills        what I work with',
+          '  talks         talks & sessions',
+          '  demos         demo repos from my talks',
+          '  community     where to find me in person',
+          '  socials       list social links',
+          '  email         how to reach me',
+          '  open <name>   open a link (e.g. open github)',
+          '  deploy        ship it 🚀',
+          '  music         🎶',
+          '  clear         clear the screen'
+        ].join('\n'),
+        whoami: () => 'Jenisten Xavier — DevOps Engineer at Full Creative, Chennai.\nCI/CD, automation and IaC on Google Cloud. Organiser at GDG Cloud Chennai. Musician.',
+        skills: () => '[ci/cd] [iac] [automation] [gcp] [workload-identity-federation]\n[kubernetes] [serverless] [devsecops] [platform-engineering]',
+        talks: () => [
+          '2025-10-11  Workload Identity Federation in Action          SREday · Chennai',
+          '2026-06-16  Secure by Default: AI-Augmented CI/CD           OSS India · Mumbai',
+          '2026-07-25  Serverless or Kubernetes?                       CNCF · Chennai',
+          '2026-08-29  Graph Engineering                               GDG Cloud Chennai · Chennai'
+        ].join('\n'),
+        demos: () => [
+          'SREday 2025     https://github.com/jenistenxavier/SRE-Day-Demo',
+          'OSS India 2026  https://github.com/jenistenxavier/Open-Source-Summit-India-Demo',
+          '                https://github.com/jenistenxavier/DevOps-Agent',
+          '                https://github.com/jenistenxavier/inventory-service-demo'
+        ].join('\n'),
+        email: () => `${EMAIL}  (or: open email)`,
+        community: () => 'Organiser @ GDG Cloud Chennai — come say hi at the next meetup!',
+        socials: () => Object.entries(links).map(([k, v]) => `${k.padEnd(10)} ${v}`).join('\n'),
+        open: (arg) => {
+          const url = links[(arg || '').toLowerCase()];
+          if (!url) return { err: `open: unknown target '${arg || ''}'. try: ${Object.keys(links).join(', ')}` };
+          window.open(url, '_blank', 'noopener');
+          return `opening ${url} ...`;
+        },
+        deploy: () => '▸ checkout ✔\n▸ build ✔\n▸ test ✔\n▸ auth via Workload Identity Federation ✔ (no keys harmed)\n▸ deploy ✔\n🚀 production is live.',
+        music: () => '♪ ♫ ♬  Pipelines and melodies both need good timing.  ♬ ♫ ♪',
+        sudo: () => ({ err: 'nice try. least privilege applies here too 😉' }),
+        ls: () => 'about.md  talks/  community/  music/  secrets.env (permission denied)',
+        clear: () => { out.innerHTML = ''; return null; }
+      };
+
+      function print(text, cls) {
+        const div = document.createElement('div');
+        if (cls) div.className = cls;
+        div.textContent = text;
+        out.appendChild(div);
+        out.scrollTop = out.scrollHeight;
+      }
+
+      function run(raw) {
+        const line = raw.trim();
+        print(`$ ${line}`, 'p');
+        if (!line) return;
+        history.push(line); hIdx = history.length;
+        const [cmd, ...args] = line.split(/\s+/);
+        const fn = commands[cmd.toLowerCase()];
+        if (!fn) return print(`command not found: ${cmd}. type 'help'.`, 'err');
+        const res = fn(args.join(' '));
+        if (res && res.err) print(res.err, 'err');
+        else if (res) print(res);
+      }
+
+      form.addEventListener('submit', e => { e.preventDefault(); run(input.value); input.value = ''; });
+      input.addEventListener('keydown', e => {
+        if (e.key === 'ArrowUp' && hIdx > 0) { input.value = history[--hIdx]; e.preventDefault(); }
+        if (e.key === 'ArrowDown') { hIdx = Math.min(history.length, hIdx + 1); input.value = history[hIdx] || ''; }
+      });
+
+      print("Welcome! Type 'help' to see what you can do.");
+    })();
+  </script>
+</body>
+</html>
